@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <pattern id="stripes" width="3.25" height="3.25" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="3.25" height="3.25" fill="#514071"/>
+      <rect width="3.25" height="2.1" fill="#493866"/>
+    </pattern>
+  </defs>
+  <g transform="translate(32 32) rotate(-24)">
+    <rect x="-16.5" y="-23" width="35" height="49" rx="4.5" fill="#1a1223" opacity=".33"/>
+    <rect x="-17.5" y="-24.5" width="35" height="49" rx="4.5" fill="url(#stripes)" stroke="#8e78b8" stroke-width="1.05"/>
+    <rect x="-13.8" y="-20.6" width="27.6" height="41.2" rx="2.2" fill="none" stroke="#ab93d0" stroke-width=".8"/>
+    <path fill="#d4c2ff" d="M0-10C1.5-3.7 3.6-1.5 9.4 0C3.6 1.5 1.5 3.7 0 10C-1.5 3.7-3.6 1.5-9.4 0C-3.6-1.5-1.5-3.7 0-10Z"/>
+  </g>
+</svg>
