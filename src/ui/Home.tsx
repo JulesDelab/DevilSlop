@@ -78,7 +78,7 @@ export function Home({ invite, onEnter }: HomeProps) {
           <h2 id="rules-title">How to play</h2>
           <ol className="rules-grid">
             <li><strong>Roll &amp; reveal</strong><p>Start with 40 tokens and ante 1 each hand. An eight-sided die sets the ceiling from {CEILING_MIN} to {CEILING_MAX}. Get three cards and show one to the table.</p></li>
-            <li><strong>Bet &amp; draw</strong><p>Bet after everyone reveals. Then take turns hitting or stay to lock your hand. A −1 can bring a bust back under the ceiling.</p></li>
+            <li><strong>Bet &amp; draw</strong><p>Bet after everyone reveals. Take turns drawing face-up cards, or stay to lock your hand. A −1 can bring a bust back under the ceiling.</p></li>
             <li><strong>Finish the hand</strong><p>Bet once more. The highest total at or below the ceiling wins. More cards break a tie, then tied hands split the pot.</p></li>
           </ol>
           <p className="rules-note">If everyone else folds, you win even with a bust. If every remaining hand busts at showdown, wagers are returned.</p>

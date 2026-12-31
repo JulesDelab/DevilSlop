@@ -1,5 +1,5 @@
 import { total, type Card } from './cards'
-import { canDeal, optionsFor, type Game, type Options, type Phase, type Result } from './rules'
+import { canDeal, optionsFor, STARTING_HAND_SIZE, type Game, type Options, type Phase, type Result } from './rules'
 
 export interface VisibleCard {
   card: Card | null
@@ -62,8 +62,8 @@ export function viewFor(game: Game, id: string): GameView {
         inHand: Boolean(entry), folded: entry?.folded ?? false,
         stayed: entry?.stayed ?? false, revealed: entry != null && entry.exposed !== null,
         bet: entry?.bet ?? 0, total: entry && canSee ? total(entry.cards) : null,
-        cards: entry?.cards.map((card) => {
-          const exposed = card.id === entry.exposed
+        cards: entry?.cards.map((card, index) => {
+          const exposed = card.id === entry.exposed || index >= STARTING_HAND_SIZE
           return { card: exposed || canSee ? card : null, exposed }
         }) ?? [],
       }

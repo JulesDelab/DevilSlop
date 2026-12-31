@@ -21,7 +21,7 @@ Guests appear in the lobby as they connect. The host can remove guests from thei
 
 1. Start the match with 40 tokens each. Ante 1 token to play a hand. Roll an eight-sided die numbered 5 through 12 for the ceiling and deal three cards to each player.
 2. Everyone reveals one of their cards. The first betting round starts after all active players have revealed. Players can check, bet, call, raise, or fold as allowed by the current bet. The minimum bet or raise is 1 token.
-3. The remaining players take turns hitting or staying. You may keep hitting even after a bust. A −1 can bring you back under the ceiling. Staying locks your hand. Drawing ends when everyone stays or the deck runs out.
+3. The remaining players take turns hitting or staying. Drawn cards are face-up for everyone. The two unshown starting cards stay private during play. You may keep hitting even after a bust. A −1 can bring you back under the ceiling. Staying locks your hand. Drawing ends when everyone stays or the deck runs out.
 4. Bet again, then compare hands. The highest total at or below the ceiling wins. More cards break a tied total. Exact ties split the pot, with leftover tokens assigned starting to the dealer’s left.
 5. The last player standing wins even with a bust. At showdown, any pot with no eligible non-busting hand is refunded to its contributors. Unmatched wagers are returned, and short all-in calls can create side pots.
 

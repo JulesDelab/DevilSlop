@@ -4,6 +4,7 @@ export const MIN_SEATS = 2
 export const MAX_SEATS = 5
 export const STARTING_STACK = 40
 export const ANTE = 1
+export const STARTING_HAND_SIZE = 3
 export const CEILING_MIN = 5
 export const CEILING_MAX = 12
 
@@ -122,7 +123,7 @@ export function deal(game: Game, random = Math.random): Game {
     return { id: entry.id, cards: [], exposed: null, folded: false, stayed: false, paid: ANTE, bet: 0 }
   })
 
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < STARTING_HAND_SIZE; i++) {
     for (const entry of seats) entry.cards.push(deck.pop()!)
   }
   next.hand = {

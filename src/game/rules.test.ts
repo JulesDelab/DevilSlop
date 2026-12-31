@@ -67,6 +67,27 @@ describe('dealing and private views', () => {
     expect(viewFor(game, 'b').players.find((entry) => entry.id === 'b')!.cards.every((item) => item.card)).toBe(true)
     expect(() => play(game, 'b', { type: 'reveal', cardId: cards[0].id })).toThrow()
   })
+
+  it('shows every drawn card to opponents while keeping unshown starting cards private', () => {
+    let game = passPhase(revealAll(deal(lobby())), 'check')
+    game = turn(game, { type: 'hit' })
+    for (let i = 0; i < 3; i++) game = turn(game, { type: 'stay' })
+    game = turn(game, { type: 'hit' })
+    const [shown, , , firstDraw, secondDraw] = game.hand!.seats.find((entry) => entry.id === 'b')!.cards
+    const publicCards = [shown, null, null, firstDraw, secondDraw]
+
+    for (const opponent of ['a', 'c', 'd']) {
+      const seat = viewFor(game, opponent).players.find((entry) => entry.id === 'b')!
+      expect(seat.cards.map((item) => item.card)).toEqual(publicCards)
+      expect(seat.cards.map((item) => item.exposed)).toEqual([true, false, false, true, true])
+      expect(seat.total).toBeNull()
+    }
+
+    game = turn(turn(game, { type: 'stay' }), { type: 'fold' })
+    const folded = viewFor(game, 'a').players.find((entry) => entry.id === 'b')!
+    expect(folded.folded).toBe(true)
+    expect(folded.cards.map((item) => item.card)).toEqual(publicCards)
+  })
 })
 
 describe('turns and betting', () => {

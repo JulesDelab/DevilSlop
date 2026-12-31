@@ -70,7 +70,7 @@ export function Table() {
 
   let instruction = ''
   if (view.phase === 'reveal') instruction = options.reveal ? 'Choose one card to show the table.' : 'Waiting for the other players to reveal.'
-  else if (view.phase === 'draw' && isMyTurn) instruction = 'Hit for another card, or stay to lock your hand.'
+  else if (view.phase === 'draw' && isMyTurn) instruction = 'Hit to draw a face-up card, or stay to lock your hand.'
   else if (isMyTurn) instruction = options.call === null ? 'Check, bet, or fold.' : `${options.call} to call${options.call === me.chips ? ' all-in' : ''}.`
   else if (actor) instruction = `Waiting for ${actor.name}.`
   if (me.folded && view.phase !== 'result') instruction = 'You folded this hand.'
